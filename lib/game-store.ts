@@ -118,6 +118,7 @@ export async function addSong(
   artist: string,
   coverUrl?: string,
   id?: string,
+  previewUrl?: string | null,
 ): Promise<Song | null> {
   const supabase = createClient()
 
@@ -130,6 +131,7 @@ export async function addSong(
       artist,
       cover_url: coverUrl,
       trackId: id,
+      preview_url: previewUrl,
     })
     .select()
     .single()

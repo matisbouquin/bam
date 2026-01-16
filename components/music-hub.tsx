@@ -6,18 +6,8 @@ import { Input } from "@/components/ui/input"
 import { Search, Plus, X, Check, Loader2 } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
 import { addSong, removeSong, getPlayerSongs, setPlayerReady, getPlayers, startGame } from "@/lib/game-store"
-import { searchSpotify } from "@/lib/spotify"
-import type { Room, Player, Song } from "@/lib/types"
-
-interface SpotifySong {
-  id: string
-  title: string
-  artist: string
-  album: string
-  cover: string
-  previewUrl: string | null
-  duration: number
-}
+import { searchDeezer } from "@/lib/deezer" 
+import type { Room, Player, Song, DeezerSong } from "@/lib/types"
 
 interface MusicHubProps {
   room: Room
@@ -29,7 +19,7 @@ const MAX_SONGS = 3
 
 export default function MusicHub({ room, playerId, isHost }: MusicHubProps) {
   const [searchQuery, setSearchQuery] = useState("")
-  const [searchResults, setSearchResults] = useState<SpotifySong[]>([])
+  const [searchResults, setSearchResults] = useState<DeezerSong[]>([])
   const [mySongs, setMySongs] = useState<Song[]>([])
   const [players, setPlayers] = useState<Player[]>([])
   const [isReady, setIsReady] = useState(false)
@@ -105,7 +95,7 @@ export default function MusicHub({ room, playerId, isHost }: MusicHubProps) {
 
     const timeoutId = setTimeout(async () => {
       setIsSearching(true)
-      const results = await searchSpotify(searchQuery)
+      const results = await searchDeezer(searchQuery)
       setSearchResults(results)
       setIsSearching(false)
     }, 400)
@@ -117,10 +107,9 @@ export default function MusicHub({ room, playerId, isHost }: MusicHubProps) {
     setSearchQuery(query)
   }
 
-  const handleAddSong = async (song: SpotifySong) => {
+  const handleAddSong = async (song: DeezerSong) => {
     if (mySongs.length >= MAX_SONGS) return
-
-    await addSong(room.id, playerId, song.title, song.artist, song.cover, song.id)
+    await addSong(room.id, playerId, song.title, song.artist, song.cover, song.id, song.previewUrl)
     setSearchQuery("")
     setSearchResults([])
     await fetchMySongs()

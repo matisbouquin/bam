@@ -31,6 +31,16 @@ export interface Song {
   trackId: string | null
 }
 
+export interface DeezerSong {
+  id: string
+  title: string
+  artist: string
+  album: string
+  cover: string
+  previewUrl: string | null
+  duration: number
+}
+
 export interface Vote {
   id: string
   room_id: string
