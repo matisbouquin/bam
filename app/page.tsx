@@ -62,7 +62,7 @@ export default function HomePage() {
             <Music2 className="w-10 h-10 text-primary" />
           </div>
           <h1 className="text-4xl font-bold tracking-tight text-balance">Who Picked This?</h1>
-          <p className="text-muted-foreground text-lg">The collaborative music guessing game</p>
+          <p className="text-muted-foreground text-lg">Le jeu collaboratif de devinettes musicalesThe collaborative music guessing game</p>
         </div>
 
         {/* Features */}
@@ -86,7 +86,7 @@ export default function HomePage() {
               onClick={handleCreateRoom}
               disabled={isLoading}
             >
-              {isLoading ? "Creating..." : "Create a Game"}
+              {isLoading ? "Création en cours..." : "Créer une partie"}
             </Button>
             <Button
               size="lg"
@@ -94,14 +94,14 @@ export default function HomePage() {
               className="w-full h-14 text-lg font-semibold rounded-full bg-transparent"
               onClick={() => setShowJoin(true)}
             >
-              Join a Game
+              Rejoindre une partie
             </Button>
           </div>
         ) : (
           <div className="w-full flex flex-col gap-4">
             <Input
               type="text"
-              placeholder="Enter room code"
+              placeholder="Entrez le code de la partie"
               value={roomCode}
               onChange={(e) => setRoomCode(e.target.value.toUpperCase())}
               maxLength={4}
@@ -114,7 +114,7 @@ export default function HomePage() {
               onClick={handleJoinRoom}
               disabled={isLoading || roomCode.length < 4}
             >
-              {isLoading ? "Joining..." : "Join Game"}
+              {isLoading ? "Rejoindre..." : "Rejoindre la partie"}
             </Button>
             <Button
               size="lg"
@@ -126,7 +126,7 @@ export default function HomePage() {
                 setError("")
               }}
             >
-              Back
+              Retour
             </Button>
           </div>
         )}

@@ -141,7 +141,7 @@ export default function MusicHub({ room, playerId, isHost }: MusicHubProps) {
         <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
         <Input
           type="text"
-          placeholder="Search for songs..."
+          placeholder="Rechercher des chansons..."
           value={searchQuery}
           onChange={(e) => handleSearch(e.target.value)}
           className="h-12 pl-12 rounded-full bg-secondary border-none"

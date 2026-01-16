@@ -153,7 +153,7 @@ export default function Podium({ room, playerId, isHost }: PodiumProps) {
 
       {/* Actions */}
       <div className="w-full max-w-md flex gap-3 mt-8">
-        <Button variant="outline" size="lg" className="flex-1 h-14 rounded-full bg-transparent" onClick={handleGoHome}>
+        <Button variant="outline" size="lg" className="flex-1 h-14 rounded-full" onClick={handleGoHome}>
           <Home className="w-5 h-5 mr-2" />
           Accueil
         </Button>

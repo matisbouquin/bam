@@ -50,10 +50,3 @@ export interface Vote {
   created_at: string
 }
 
-export interface MockSong {
-  id: string
-  title: string
-  artist: string
-  cover_url: string
-  preview_url: string
-}
