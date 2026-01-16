@@ -2,6 +2,7 @@
 
 import { createClient } from "@/lib/supabase/client"
 import type { Room, Player, Song, Vote } from "./types"
+import { v4 as uuidv4 } from "uuid"
 
 // Generate a random 4-character room code
 export function generateRoomCode(): string {
@@ -32,7 +33,7 @@ export function generateAvatarColor(): string {
 export async function createRoom(): Promise<{ room: Room; hostPlayer: Player } | null> {
   const supabase = createClient()
   const code = generateRoomCode()
-  const hostId = crypto.randomUUID()
+  const hostId = uuidv4()
 
   const { data: room, error: roomError } = await supabase
     .from("rooms")
@@ -69,7 +70,7 @@ export async function createPlayer(roomId: string, nickname: string, playerId?: 
   const { data: player, error } = await supabase
     .from("players")
     .insert({
-      id: playerId || crypto.randomUUID(),
+      id: playerId || uuidv4(),
       room_id: roomId,
       nickname,
       avatar_color: generateAvatarColor(),
