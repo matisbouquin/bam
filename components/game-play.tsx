@@ -154,14 +154,13 @@ export default function GamePlay({ room, playerId }: GamePlayProps) {
         <Progress value={progress} className="h-1" />
       </div>
 
-      {currentSong && (
-        <iframe
-          src={`https://open.spotify.com/embed/track/${currentSong.trackId}`}
-          width="300"
-          height="80"
-          allow="encrypted-media"
+      {currentSong?.preview_url && (
+        <audio
+          src={currentSong.preview_url}
+          autoPlay
         />
       )}
+
 
 
       {/* Song info */}
@@ -195,12 +194,12 @@ export default function GamePlay({ room, playerId }: GamePlayProps) {
               <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center">
                 <Music2 className="w-8 h-8 text-primary" />
               </div>
-              <h3 className="text-xl font-semibold">This is your song!</h3>
-              <p className="text-muted-foreground">Sit back and watch the others guess</p>
+              <h3 className="text-xl font-semibold">C'est ta chanson !</h3>
+              <p className="text-muted-foreground">Asseyez-vous et regardez les autres deviner.</p>
             </div>
           ) : (
             <div className="flex flex-col gap-4">
-              <h3 className="text-center font-semibold text-lg">Who picked this song?</h3>
+              <h3 className="text-center font-semibold text-lg">Qui a choisi cette chanson ?</h3>
               <div className="grid grid-cols-2 gap-3">
                 {players.map((player) => (
                   <Button
@@ -227,7 +226,7 @@ export default function GamePlay({ room, playerId }: GamePlayProps) {
           <div className="flex flex-col items-center gap-6">
             {/* Reveal */}
             <div className="text-center">
-              <p className="text-muted-foreground mb-2">This song was picked by</p>
+              <p className="text-muted-foreground mb-2">Cette chanson a été choisie par</p>
               <div className="flex items-center justify-center gap-3">
                 <div
                   className="w-14 h-14 rounded-full flex items-center justify-center text-xl font-bold"
@@ -241,7 +240,7 @@ export default function GamePlay({ room, playerId }: GamePlayProps) {
 
             {/* Vote breakdown */}
             <div className="w-full flex flex-col gap-3">
-              <h4 className="text-sm font-medium text-muted-foreground text-center">Vote Breakdown</h4>
+              <h4 className="text-sm font-medium text-muted-foreground text-center">Répartition des votes</h4>
               <div className="grid grid-cols-2 gap-3">
                 {players.map((player) => {
                   const voterNames = getVoterNames(player.id)
@@ -264,9 +263,9 @@ export default function GamePlay({ room, playerId }: GamePlayProps) {
                         <span className="font-medium truncate">{player.nickname}</span>
                       </div>
                       {voterNames.length > 0 ? (
-                        <p className="text-xs text-muted-foreground">Voted by: {voterNames.join(", ")}</p>
+                        <p className="text-xs text-muted-foreground">Voté par : {voterNames.join(", ")}</p>
                       ) : (
-                        <p className="text-xs text-muted-foreground">No votes</p>
+                        <p className="text-xs text-muted-foreground">Aucun vote</p>
                       )}
                     </div>
                   )
@@ -276,7 +275,7 @@ export default function GamePlay({ room, playerId }: GamePlayProps) {
 
             {/* Song counter */}
             <p className="text-sm text-muted-foreground">
-              Song {room.current_song_index + 1} of {songs.length}
+              Chanson {room.current_song_index + 1} sur {songs.length}
             </p>
           </div>
         )}

@@ -180,7 +180,7 @@ export default function MusicHub({ room, playerId, isHost }: MusicHubProps) {
       {/* My songs */}
       <div className="flex flex-col gap-3">
         <div className="flex items-center justify-between">
-          <h3 className="font-semibold">My Songs</h3>
+          <h3 className="font-semibold">Mes chansons</h3>
           <span className="text-sm text-muted-foreground">
             {mySongs.length}/{MAX_SONGS}
           </span>
@@ -188,7 +188,7 @@ export default function MusicHub({ room, playerId, isHost }: MusicHubProps) {
 
         {mySongs.length === 0 ? (
           <div className="text-center py-8 text-muted-foreground">
-            Search and add {MAX_SONGS} songs to your playlist
+            Recherchez et ajoutez {MAX_SONGS} chansons à votre liste de lecture
           </div>
         ) : (
           <div className="flex flex-col gap-2">

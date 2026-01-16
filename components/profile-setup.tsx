@@ -24,7 +24,7 @@ export default function ProfileSetup({ roomId, isHost, onComplete }: ProfileSetu
     e.preventDefault()
 
     if (nickname.trim().length < 2) {
-      setError("Nickname must be at least 2 characters")
+      setError("Le pseudonyme doit comporter au moins 2 caractères.")
       return
     }
 
@@ -39,7 +39,7 @@ export default function ProfileSetup({ roomId, isHost, onComplete }: ProfileSetu
     if (player) {
       onComplete(player.id)
     } else {
-      setError("Failed to create profile. Please try again.")
+      setError("Échec de la création du profil. Veuillez réessayer.")
     }
 
     setIsLoading(false)
@@ -57,8 +57,8 @@ export default function ProfileSetup({ roomId, isHost, onComplete }: ProfileSetu
         </div>
 
         <div className="text-center">
-          <h2 className="text-2xl font-bold">Create Your Profile</h2>
-          <p className="text-muted-foreground mt-2">Choose a nickname for this game</p>
+          <h2 className="text-2xl font-bold">Créez votre profil</h2>
+          <p className="text-muted-foreground mt-2">Choisissez un pseudonyme pour ce jeu</p>
         </div>
 
         <form onSubmit={handleSubmit} className="w-full flex flex-col gap-4">
@@ -80,7 +80,7 @@ export default function ProfileSetup({ roomId, isHost, onComplete }: ProfileSetu
             className="w-full h-14 text-lg font-semibold rounded-full"
             disabled={isLoading || nickname.trim().length < 2}
           >
-            {isLoading ? "Creating..." : "Continue"}
+            {isLoading ? "Création en cours.." : "Continuer"}
           </Button>
         </form>
       </div>
