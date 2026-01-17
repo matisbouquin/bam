@@ -22,7 +22,6 @@ export default function HomePage() {
     if (result) {
       sessionStorage.setItem("isHost", "true")
       sessionStorage.setItem("pendingRoomId", result.room.id)
-      // Remove any existing playerId so host goes to profile setup
       sessionStorage.removeItem("playerId")
       router.push(`/room/${result.room.code}`)
     } else {

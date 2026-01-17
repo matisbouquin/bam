@@ -4,7 +4,7 @@ import { useEffect, useState, useCallback } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Search, Plus, X, Check, Loader2 } from "lucide-react"
-import { createClient } from "@/lib/supabase/client"
+import { supabaseClient } from "@/lib/supabase/client"
 import { addSong, removeSong, getPlayerSongs, setPlayerReady, getPlayers, startGame } from "@/lib/game-store"
 import { searchDeezer } from "@/lib/deezer"
 import type { Room, Player, Song } from "@/lib/types"
@@ -57,7 +57,7 @@ export default function MusicHub({ room, playerId, isHost }: MusicHubProps) {
   }, [fetchMySongs, fetchPlayers])
 
   useEffect(() => {
-    const supabase = createClient()
+    const supabase = supabaseClient
 
     const playersChannel = supabase
       .channel(`players-${room.id}`)

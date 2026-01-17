@@ -11,8 +11,11 @@ export async function GET(request: NextRequest) {
   try {
     // Search Deezer
     const searchResponse = await fetch(
-      `https://api.deezer.com/search/track?q=${encodeURIComponent(query)}&limit=20`,
-    )
+    `https://api.deezer.com/search/track?q=${encodeURIComponent(query)}&limit=20`,
+    {
+      cache: "no-store",
+      next: { revalidate: 0 },
+    })
 
     if (!searchResponse.ok) {
       throw new Error("Deezer search failed")

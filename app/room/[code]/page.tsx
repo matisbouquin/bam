@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { useParams, useRouter } from "next/navigation"
-import { createClient } from "@/lib/supabase/client"
+import { createClient, supabaseClient } from "@/lib/supabase/client"
 import { joinRoom } from "@/lib/game-store"
 import type { Room } from "@/lib/types"
 import ProfileSetup from "@/components/profile-setup"
@@ -53,7 +53,7 @@ export default function RoomPage() {
   useEffect(() => {
     if (!room) return
 
-    const supabase = createClient()
+    const supabase = supabaseClient;
     const channel = supabase
       .channel(`room-${room.id}`)
       .on(
