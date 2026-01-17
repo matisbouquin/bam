@@ -154,7 +154,7 @@ export default function MusicHub({ room, playerId, isHost }: MusicHubProps) {
         <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
         <Input
           type="text"
-          placeholder="Search for songs..."
+          placeholder="Rechercher des chansons..."
           value={searchQuery}
           onChange={(e) => handleSearch(e.target.value)}
           className="h-12 pl-12 rounded-full bg-secondary border-none"
@@ -193,7 +193,7 @@ export default function MusicHub({ room, playerId, isHost }: MusicHubProps) {
       {/* My songs */}
       <div className="flex flex-col gap-3">
         <div className="flex items-center justify-between">
-          <h3 className="font-semibold">My Songs</h3>
+          <h3 className="font-semibold">Mes chansons</h3>
           <span className="text-sm text-muted-foreground">
             {mySongs.length}/{MAX_SONGS}
           </span>
@@ -201,7 +201,7 @@ export default function MusicHub({ room, playerId, isHost }: MusicHubProps) {
 
         {mySongs.length === 0 ? (
           <div className="text-center py-8 text-muted-foreground">
-            Search and add {MAX_SONGS} songs to your playlist
+            Recherchez et ajoutez {MAX_SONGS} chansons à votre liste de lecture
           </div>
         ) : (
           <div className="flex flex-col gap-2">
@@ -262,10 +262,10 @@ export default function MusicHub({ room, playerId, isHost }: MusicHubProps) {
             {isReady ? (
               <>
                 <Check className="w-5 h-5 mr-2" />
-                Ready!
+                Prêt !
               </>
             ) : (
-              "I'm Ready"
+              "Je suis prêt"
             )}
           </Button>
 
@@ -276,7 +276,7 @@ export default function MusicHub({ room, playerId, isHost }: MusicHubProps) {
               onClick={handleStartGame}
               disabled={!canStart || isStarting}
             >
-              {isStarting ? <Loader2 className="w-5 h-5 animate-spin" /> : "Start Game"}
+              {isStarting ? <Loader2 className="w-5 h-5 animate-spin" /> : "Commencer le jeu"}
             </Button>
           )}
         </div>

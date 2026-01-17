@@ -19,7 +19,7 @@ export default function RoomCode({ code }: RoomCodeProps) {
 
   return (
     <div className="flex items-center justify-center gap-3 py-4 px-6 bg-secondary/50 backdrop-blur-sm">
-      <span className="text-sm text-muted-foreground">Room Code:</span>
+      <span className="text-sm text-muted-foreground">Code de la partie:</span>
       <span className="text-xl font-bold tracking-[0.3em] text-primary">{code}</span>
       <Button variant="ghost" size="icon" className="h-8 w-8" onClick={handleCopy}>
         {copied ? <Check className="w-4 h-4 text-primary" /> : <Copy className="w-4 h-4" />}
