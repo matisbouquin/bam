@@ -29,11 +29,12 @@ export const metadata: Metadata = {
         media: "(prefers-color-scheme: dark)",
       },
       {
-        url: "/icon.svg",
-        type: "image/svg+xml",
+        url: "//icon-light-32x32.png",
+        sizes: "32x32",
+        type: "image/png",
       },
     ],
-    apple: "/apple-icon.png",
+    apple: "/icon-light-32x32.png",
   },
 }
 
@@ -52,6 +53,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
+      <head>
+        <link rel="icon" href="/icon-light-32x32.png" />
+      </head>
       <body className="font-sans antialiased min-h-svh">
         {children}
         <Analytics />
