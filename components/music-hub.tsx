@@ -6,8 +6,18 @@ import { Input } from "@/components/ui/input"
 import { Search, Plus, X, Check, Loader2 } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
 import { addSong, removeSong, getPlayerSongs, setPlayerReady, getPlayers, startGame } from "@/lib/game-store"
-import { searchDeezer } from "@/lib/deezer" 
-import type { Room, Player, Song, DeezerSong } from "@/lib/types"
+import { searchDeezer } from "@/lib/deezer"
+import type { Room, Player, Song } from "@/lib/types"
+
+interface SpotifySong {
+  id: string
+  title: string
+  artist: string
+  album: string
+  cover: string
+  previewUrl: string | null
+  duration: number
+}
 
 interface MusicHubProps {
   room: Room
@@ -19,7 +29,7 @@ const MAX_SONGS = 3
 
 export default function MusicHub({ room, playerId, isHost }: MusicHubProps) {
   const [searchQuery, setSearchQuery] = useState("")
-  const [searchResults, setSearchResults] = useState<DeezerSong[]>([])
+  const [searchResults, setSearchResults] = useState<SpotifySong[]>([])
   const [mySongs, setMySongs] = useState<Song[]>([])
   const [players, setPlayers] = useState<Player[]>([])
   const [isReady, setIsReady] = useState(false)
@@ -107,9 +117,12 @@ export default function MusicHub({ room, playerId, isHost }: MusicHubProps) {
     setSearchQuery(query)
   }
 
-  const handleAddSong = async (song: DeezerSong) => {
+  const handleAddSong = async (song: SpotifySong) => {
     if (mySongs.length >= MAX_SONGS) return
-    await addSong(room.id, playerId, song.title, song.artist, song.cover, song.id, song.previewUrl)
+
+    console.log("adding song :", song)
+
+    await addSong(room.id, playerId, song.title, song.artist, song.cover, song.previewUrl)
     setSearchQuery("")
     setSearchResults([])
     await fetchMySongs()
@@ -141,7 +154,7 @@ export default function MusicHub({ room, playerId, isHost }: MusicHubProps) {
         <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
         <Input
           type="text"
-          placeholder="Rechercher des chansons..."
+          placeholder="Search for songs..."
           value={searchQuery}
           onChange={(e) => handleSearch(e.target.value)}
           className="h-12 pl-12 rounded-full bg-secondary border-none"
@@ -180,7 +193,7 @@ export default function MusicHub({ room, playerId, isHost }: MusicHubProps) {
       {/* My songs */}
       <div className="flex flex-col gap-3">
         <div className="flex items-center justify-between">
-          <h3 className="font-semibold">Mes chansons</h3>
+          <h3 className="font-semibold">My Songs</h3>
           <span className="text-sm text-muted-foreground">
             {mySongs.length}/{MAX_SONGS}
           </span>
@@ -188,7 +201,7 @@ export default function MusicHub({ room, playerId, isHost }: MusicHubProps) {
 
         {mySongs.length === 0 ? (
           <div className="text-center py-8 text-muted-foreground">
-            Recherchez et ajoutez {MAX_SONGS} chansons à votre liste de lecture
+            Search and add {MAX_SONGS} songs to your playlist
           </div>
         ) : (
           <div className="flex flex-col gap-2">

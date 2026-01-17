@@ -28,17 +28,6 @@ export interface Song {
   played: boolean
   play_order: number | null
   created_at: string
-  trackId: string | null
-}
-
-export interface DeezerSong {
-  id: string
-  title: string
-  artist: string
-  album: string
-  cover: string
-  previewUrl: string | null
-  duration: number
 }
 
 export interface Vote {
@@ -50,3 +39,10 @@ export interface Vote {
   created_at: string
 }
 
+export interface MockSong {
+  id: string
+  title: string
+  artist: string
+  cover_url: string
+  preview_url: string
+}

@@ -66,11 +66,11 @@ export default function Podium({ room, playerId, isHost }: PodiumProps) {
       <div className="flex-1 flex flex-col items-center justify-center gap-8 w-full max-w-md">
         {/* Header */}
         <div className="text-center">
-          <h1 className="text-3xl font-bold mb-2">Fin de partie !</h1>
+          <h1 className="text-3xl font-bold mb-2">Game Over!</h1>
           {currentPlayer && (
             <p className="text-muted-foreground">
-              Vous avez terminé en {myRank}
-              {myRank === 1 ? "st" : myRank === 2 ? "nd" : myRank === 3 ? "rd" : "th"} place avec {currentPlayer.score}{" "}
+              You finished in {myRank}
+              {myRank === 1 ? "st" : myRank === 2 ? "nd" : myRank === 3 ? "rd" : "th"} place with {currentPlayer.score}{" "}
               point{currentPlayer.score !== 1 ? "s" : ""}
             </p>
           )}
@@ -153,14 +153,14 @@ export default function Podium({ room, playerId, isHost }: PodiumProps) {
 
       {/* Actions */}
       <div className="w-full max-w-md flex gap-3 mt-8">
-        <Button variant="outline" size="lg" className="flex-1 h-14 rounded-full" onClick={handleGoHome}>
+        <Button variant="outline" size="lg" className="flex-1 h-14 rounded-full bg-transparent" onClick={handleGoHome}>
           <Home className="w-5 h-5 mr-2" />
-          Accueil
+          Home
         </Button>
         {isHost && (
           <Button size="lg" className="flex-1 h-14 rounded-full" onClick={handlePlayAgain}>
             <RotateCcw className="w-5 h-5 mr-2" />
-            Rejouer
+            Play Again
           </Button>
         )}
       </div>

@@ -1,6 +1,6 @@
-import type { DeezerSong } from "./types";
+import type { Song } from "./types"
 
-export async function searchDeezer(query: string): Promise<DeezerSong[]> {
+export async function searchDeezer(query: string): Promise<Song[]> {
   if (!query.trim()) return []
 
   try {
