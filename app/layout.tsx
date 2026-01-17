@@ -11,6 +11,13 @@ export const metadata: Metadata = {
   title: "Who Picked This?",
   description: "A collaborative music guessing game. Add songs, listen together, and guess who picked each track!",
   generator: "v0.app",
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "Who Picked This?",
+  },
+
   icons: {
     icon: [
       {
