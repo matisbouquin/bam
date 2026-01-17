@@ -1,0 +1,130 @@
+.
+├── app
+│   ├── api
+│   │   └── deezer
+│   │       └── search
+│   │           └── route.ts
+│   ├── globals.css
+│   ├── layout.tsx
+│   ├── page.tsx
+│   └── room
+│       └── [code]
+│           └── page.tsx
+├── arborescence.txt
+├── components
+│   ├── confetti.tsx
+│   ├── game-play.tsx
+│   ├── music-hub.tsx
+│   ├── podium.tsx
+│   ├── profile-setup.tsx
+│   ├── room-code.tsx
+│   ├── theme-provider.tsx
+│   └── ui
+│       ├── accordion.tsx
+│       ├── alert-dialog.tsx
+│       ├── alert.tsx
+│       ├── aspect-ratio.tsx
+│       ├── avatar.tsx
+│       ├── badge.tsx
+│       ├── breadcrumb.tsx
+│       ├── button-group.tsx
+│       ├── button.tsx
+│       ├── calendar.tsx
+│       ├── card.tsx
+│       ├── carousel.tsx
+│       ├── chart.tsx
+│       ├── checkbox.tsx
+│       ├── collapsible.tsx
+│       ├── command.tsx
+│       ├── context-menu.tsx
+│       ├── dialog.tsx
+│       ├── drawer.tsx
+│       ├── dropdown-menu.tsx
+│       ├── empty.tsx
+│       ├── field.tsx
+│       ├── form.tsx
+│       ├── hover-card.tsx
+│       ├── input-group.tsx
+│       ├── input-otp.tsx
+│       ├── input.tsx
+│       ├── item.tsx
+│       ├── kbd.tsx
+│       ├── label.tsx
+│       ├── menubar.tsx
+│       ├── navigation-menu.tsx
+│       ├── pagination.tsx
+│       ├── popover.tsx
+│       ├── progress.tsx
+│       ├── radio-group.tsx
+│       ├── resizable.tsx
+│       ├── scroll-area.tsx
+│       ├── select.tsx
+│       ├── separator.tsx
+│       ├── sheet.tsx
+│       ├── sidebar.tsx
+│       ├── skeleton.tsx
+│       ├── slider.tsx
+│       ├── sonner.tsx
+│       ├── spinner.tsx
+│       ├── switch.tsx
+│       ├── table.tsx
+│       ├── tabs.tsx
+│       ├── textarea.tsx
+│       ├── toast.tsx
+│       ├── toaster.tsx
+│       ├── toggle-group.tsx
+│       ├── toggle.tsx
+│       ├── tooltip.tsx
+│       ├── use-mobile.tsx
+│       └── use-toast.ts
+├── components.json
+├── hooks
+│   ├── use-mobile.ts
+│   └── use-toast.ts
+├── lib
+│   ├── deezer.ts
+│   ├── game-store.ts
+│   ├── supabase
+│   │   ├── client.ts
+│   │   └── server.ts
+│   ├── types.ts
+│   └── utils.ts
+├── next-env.d.ts
+├── next.config.mjs
+├── package-lock.json
+├── package.json
+├── pnpm-lock.yaml
+├── postcss.config.mjs
+├── public
+│   ├── abstract-music-album.png
+│   ├── album-cover-bold-orange.jpg
+│   ├── album-cover-colorful-abstract.jpg
+│   ├── album-cover-dark-moody.jpg
+│   ├── album-cover-disco-sparkle.jpg
+│   ├── album-cover-dreamlike-blue.jpg
+│   ├── album-cover-equals-sign.jpg
+│   ├── album-cover-minimal-white.jpg
+│   ├── album-cover-neon-synthwave.jpg
+│   ├── album-cover-peach-pink.jpg
+│   ├── album-cover-pink-clouds.jpg
+│   ├── album-cover-punk-rock.jpg
+│   ├── album-cover-purple-aesthetic.jpg
+│   ├── album-cover-red-flames.jpg
+│   ├── album-cover-retro-yellow.jpg
+│   ├── album-cover-sad-blue-car.jpg
+│   ├── apple-icon.png
+│   ├── icon-dark-32x32.png
+│   ├── icon-light-32x32.png
+│   ├── icon.svg
+│   ├── placeholder-logo.png
+│   ├── placeholder-logo.svg
+│   ├── placeholder-user.jpg
+│   ├── placeholder.jpg
+│   └── placeholder.svg
+├── scripts
+│   └── 001_create_tables.sql
+├── styles
+│   └── globals.css
+└── tsconfig.json
+
+15 directories, 113 files
