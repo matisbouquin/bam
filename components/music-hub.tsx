@@ -7,17 +7,7 @@ import { Search, Plus, X, Check, Loader2 } from "lucide-react"
 import { supabaseClient } from "@/lib/supabase/client"
 import { addSong, removeSong, getPlayerSongs, setPlayerReady, getPlayers, startGame } from "@/lib/game-store"
 import { searchDeezer } from "@/lib/deezer"
-import type { Room, Player, Song } from "@/lib/types"
-
-interface SpotifySong {
-  id: string
-  title: string
-  artist: string
-  album: string
-  cover: string
-  previewUrl: string | null
-  duration: number
-}
+import type { Room, Player, Song, SearchTrack } from "@/lib/types"
 
 interface MusicHubProps {
   room: Room
@@ -29,7 +19,7 @@ const MAX_SONGS = 3
 
 export default function MusicHub({ room, playerId, isHost }: MusicHubProps) {
   const [searchQuery, setSearchQuery] = useState("")
-  const [searchResults, setSearchResults] = useState<SpotifySong[]>([])
+  const [searchResults, setSearchResults] = useState<SearchTrack[]>([])
   const [mySongs, setMySongs] = useState<Song[]>([])
   const [players, setPlayers] = useState<Player[]>([])
   const [isReady, setIsReady] = useState(false)
@@ -117,10 +107,8 @@ export default function MusicHub({ room, playerId, isHost }: MusicHubProps) {
     setSearchQuery(query)
   }
 
-  const handleAddSong = async (song: SpotifySong) => {
+  const handleAddSong = async (song: SearchTrack) => {
     if (mySongs.length >= MAX_SONGS) return
-
-    console.log("adding song :", song)
 
     await addSong(room.id, playerId, song.title, song.artist, song.cover, song.previewUrl)
     setSearchQuery("")

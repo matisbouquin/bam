@@ -116,8 +116,8 @@ export async function addSong(
   playerId: string,
   title: string,
   artist: string,
-  coverUrl?: string,
-  previewUrl?: string,
+  coverUrl?: string | null,
+  previewUrl?: string | null,
 ): Promise<Song | null> {
   const supabase = createClient()
 

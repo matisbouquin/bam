@@ -39,10 +39,13 @@ export interface Vote {
   created_at: string
 }
 
-export interface MockSong {
+// Résultat de recherche renvoyé par /api/deezer/search
+export interface SearchTrack {
   id: string
   title: string
   artist: string
-  cover_url: string
-  preview_url: string
+  album: string
+  cover: string
+  previewUrl: string | null
+  duration: number
 }

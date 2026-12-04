@@ -9,8 +9,7 @@ const _geistMono = Geist_Mono({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
   title: "Who Picked This?",
-  description: "A collaborative music guessing game. Add songs, listen together, and guess who picked each track!",
-  generator: "v0.app",
+  description: "Le jeu musical entre amis : chacun ajoute ses morceaux, on écoute ensemble et on devine qui a choisi quoi.",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
@@ -28,13 +27,8 @@ export const metadata: Metadata = {
         url: "/icon-dark-32x32.png",
         media: "(prefers-color-scheme: dark)",
       },
-      {
-        url: "//icon-light-32x32.png",
-        sizes: "32x32",
-        type: "image/png",
-      },
     ],
-    apple: "/icon-light-32x32.png",
+    apple: "/apple-icon.png",
   },
 }
 
@@ -52,10 +46,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="dark">
-      <head>
-        <link rel="icon" href="/icon-light-32x32.png" />
-      </head>
+    <html lang="fr" className="dark">
       <body className="font-sans antialiased min-h-svh">
         {children}
         <Analytics />
